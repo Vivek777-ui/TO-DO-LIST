@@ -224,9 +224,10 @@ input, select {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 17px;
 }
-
 .task-header h2 {
     font-size: 18px;
     letter-spacing: -.5px;
@@ -236,7 +237,19 @@ input, select {
     display: flex;
     gap: 5px;
 }
+.clear-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+}
 
+.clear-btn:hover {
+    background: var(--hover);
+}
 .filter-btn {
     background: transparent;
     border: none;
@@ -414,34 +427,34 @@ footer {
 
     </section>
 
-    <section>
+<section>
 
-       <div class="task-header">
-    <h2>Your tasks</h2>
+    <div class="task-header">
 
-    <div style="display:flex; gap:8px; align-items:center;">
-        <button onclick="clearTasks()"
-        style="background:transparent; color:var(--muted);
-        border:1px solid var(--border); padding:7px 10px;
-        border-radius:7px; cursor:pointer; font-size:12px;">
+        <h2>Your tasks</h2>
+
+        <div class="filters">
+
+            <button class="filter-btn active"
+                onclick="setFilter('all', this)">All</button>
+
+            <button class="filter-btn"
+                onclick="setFilter('pending', this)">Pending</button>
+
+            <button class="filter-btn"
+                onclick="setFilter('completed', this)">Completed</button>
+
+        </div>
+
+        <button onclick="clearTasks()" class="clear-btn">
             Clear all
         </button>
 
-            <div class="filters">
-                <button class="filter-btn active"
-                        onclick="setFilter('all', this)">All</button>
+    </div>
 
-                <button class="filter-btn"
-                        onclick="setFilter('pending', this)">Pending</button>
+    <div class="task-list" id="taskList"></div>
 
-                <button class="filter-btn"
-                        onclick="setFilter('completed', this)">Completed</button>
-            </div>
-        </div>
-
-        <div class="task-list" id="taskList"></div>
-
-    </section>
+</section>
 
 </main>
 
